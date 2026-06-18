@@ -1,4 +1,4 @@
 package com.myTrello.trello.service;
 
-public class CardService {
+public interface IListService {
 }

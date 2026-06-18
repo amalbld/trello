@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Entity
 @Getter @Setter @ToString @AllArgsConstructor @NoArgsConstructor
-public class Crad {
+public class Card {
 
     @Id
     private Long CardId;
@@ -20,11 +20,13 @@ public class Crad {
 
     private Long position;
 
-    private Long listId;
+    private LocalDateTime dueDate;
+
+    private String priority;
 
     private Long assignedToId;
 
-    private LocalDateTime dueDate;
+    private Long listId;
 
     private LocalDateTime createdAt;
 }
