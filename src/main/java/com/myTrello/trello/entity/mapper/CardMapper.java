@@ -7,7 +7,7 @@ import com.myTrello.trello.entity.Card;
 public class CardMapper {
 
     //dto<->entity
-    public Card mapToCard(Card card, CardDto cardDto){
+    public static Card mapToCard(Card card, CardDto cardDto){
         card.setCardId(cardDto.getCardId());
         card.setTitle(cardDto.getTitle());
         card.setDescription(cardDto.getDescription());
@@ -21,7 +21,7 @@ public class CardMapper {
         return card;
     }
 
-    public CardDto mapToCardDto(CardDto cardDto,AssignedDto assignedDto, Card card){
+    public static CardDto mapToCardDto(CardDto cardDto,AssignedDto assignedDto, Card card){
         cardDto.setCardId(card.getCardId());
         cardDto.setTitle(card.getTitle());
         cardDto.setDescription(card.getDescription());

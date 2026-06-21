@@ -5,7 +5,7 @@ import com.myTrello.trello.entity.List;
 
 public class ListMapper {
 
-    public List mapToList(List list, ListDto listDto){
+    public static List mapToList(List list, ListDto listDto){
         list.setListId(listDto.getListId());
         list.setTitle(listDto.getTitle());
         list.setPosition(listDto.getPosition());
@@ -14,7 +14,7 @@ public class ListMapper {
         return list;
     }
 
-    public ListDto mapToListDto( ListDto listDto, List list){
+    public static ListDto mapToListDto( ListDto listDto, List list){
         listDto.setListId(list.getListId());
         listDto.setTitle(list.getTitle());
         listDto.setPosition(list.getPosition());

@@ -10,4 +10,6 @@ import java.util.Optional;
 public interface ListRepository extends JpaRepository<List, Long> {
 
     Optional<List> findByListId(Long listId);
+
+    Optional<List> findAllByBoardId(Long boardId);
 }

@@ -4,7 +4,7 @@ import com.myTrello.trello.dto.CardDto;
 import com.myTrello.trello.dto.ListDto;
 import com.myTrello.trello.entity.Card;
 import com.myTrello.trello.entity.List;
-import com.myTrello.trello.entity.mapper.CardMapper;
+import com.myTrello.trello.entity.mapper.BoardMapper;
 import com.myTrello.trello.entity.mapper.ListMapper;
 import com.myTrello.trello.exception.AlreadyExistsException;
 import com.myTrello.trello.exception.ResourceNotFoundException;
@@ -50,6 +50,21 @@ public class ListServiceImpl implements IListService {
 
         return listDto;
     }
+
+    @Override
+    public java.util.List<ListDto> fetchLists(Long boardId) {
+        java.util.List<ListDto> listsDto = new LinkedList<ListDto>();
+        Optional<List> lists = listRepository.findAllByBoardId(boardId);
+        if(lists.isEmpty()){
+            throw  new ResourceNotFoundException("List", "boardId", boardId.toString());
+        }
+        lists.stream()
+                .forEach(list -> listsDto.add(fetchList(list.getListId()))
+                );
+
+        return listsDto;
+    }
+
 
     @Override
     public boolean updateList(ListDto listDto) {

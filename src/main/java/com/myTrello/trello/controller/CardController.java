@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(path = "/card")
+@RequestMapping(path = "/cards")
 public class CardController {
 
     private ICardService iCardService;

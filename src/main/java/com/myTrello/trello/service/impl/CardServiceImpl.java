@@ -53,7 +53,7 @@ public class CardServiceImpl implements ICardService {
             throw new ResourceNotFoundException("Card", "listId", listId.toString());
         }
         cards.stream()
-                .forEach(card -> cardsDto.add(CardMapper.mapToCardDto(new CardDto(), fillAssignedDto(card.getAssignedToId()),card)));
+                .forEach(card -> cardsDto.add(fetchCard(card.getCardId())));
         return cardsDto;
     }
 
@@ -64,7 +64,7 @@ public class CardServiceImpl implements ICardService {
             Card card = cardRepository.findByCardId(cardDto.getCardId()).orElseThrow(
                     ()-> new ResourceNotFoundException("Card", "cardId", cardDto.getCardId().toString())
             );
-            CardMapper.maptoCard(card, cardDto);
+            CardMapper.mapToCard(card, cardDto);
             cardRepository.save(card);
 
             isUpdated=true;
