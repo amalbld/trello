@@ -12,6 +12,8 @@ import com.myTrello.trello.repository.UserRepository;
 import com.myTrello.trello.service.ICardService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -41,6 +43,18 @@ public class CardServiceImpl implements ICardService {
         CardDto cardDto = CardMapper.mapToCardDto(new CardDto(), assignedDto ,card);
 
         return cardDto;
+    }
+
+    @Override
+    public List<CardDto> fetchCards(Long listId) {
+        List<CardDto> cardsDto = new ArrayList<CardDto>();
+        List<Card> cards = cardRepository.findAllByListId(listId);
+        if(cards.isEmpty()){
+            throw new ResourceNotFoundException("Card", "listId", listId.toString());
+        }
+        cards.stream()
+                .forEach(card -> cardsDto.add(CardMapper.mapToCardDto(new CardDto(), fillAssignedDto(card.getAssignedToId()),card)));
+        return cardsDto;
     }
 
     @Override

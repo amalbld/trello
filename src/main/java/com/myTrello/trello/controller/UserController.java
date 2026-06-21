@@ -1,6 +1,7 @@
 package com.myTrello.trello.controller;
 
 import com.myTrello.trello.dto.ResponseDto;
+import com.myTrello.trello.dto.UserDto;
 import com.myTrello.trello.entity.User;
 import com.myTrello.trello.service.IUserService;
 import org.springframework.http.HttpStatus;
@@ -23,11 +24,11 @@ public class UserController {
     }
 
     @GetMapping("/fetch")
-    public ResponseEntity<User> fetchUser(@RequestParam Long userId){
-        User user = iUserService.fetchUser(userId);
+    public ResponseEntity<UserDto> fetchUser(@RequestParam Long userId){
+        UserDto userDto = iUserService.fetchUser(userId);
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(user);
+                .body(userDto);
     }
 
     @PutMapping("/update")

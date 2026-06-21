@@ -1,6 +1,8 @@
 package com.myTrello.trello.service.impl;
 
+import com.myTrello.trello.dto.UserDto;
 import com.myTrello.trello.entity.User;
+import com.myTrello.trello.entity.mapper.UserMapper;
 import com.myTrello.trello.exception.AlreadyExistsException;
 import com.myTrello.trello.exception.ResourceNotFoundException;
 import com.myTrello.trello.repository.UserRepository;
@@ -24,11 +26,12 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
-    public User fetchUser(Long userId) {
+    public UserDto fetchUser(Long userId) {
         User user = userRepository.findByUserId(userId).orElseThrow(
                 ()-> new ResourceNotFoundException("User", "userId", userId.toString())
         );
-        return user;
+        UserDto userDto = UserMapper.mapToUserDto(new UserDto(), user);
+        return userDto;
     }
 
     @Override

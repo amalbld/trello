@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXIST list(
 list_id int NOT NULL AUTO_INCREMENT PRIMARY KEY,
 title varchar(100) NOT NULL,
 position int NOT NULL,
-board_id int NOT NULL FOREIGN KEY
+board_id int NOT NULL FOREIGN KEY,
+created_at date NOT NULL
 );
 
 CREATE TABLE IF NOT EXIST board(

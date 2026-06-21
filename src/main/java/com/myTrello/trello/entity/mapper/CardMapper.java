@@ -28,7 +28,7 @@ public class CardMapper {
         cardDto.setPosition(card.getPosition());
         cardDto.setDueDate(card.getDueDate());
         cardDto.setPriority(card.getPriority());
-        assignedDto.setAssignedToId(card.getAssignedToId());
+        //assignedDto.setAssignedToId(card.getAssignedToId());
         cardDto.setAssignedDto(assignedDto);
         cardDto.setListId(card.getListId());
         cardDto.setCreatedAt(card.getCreatedAt());
